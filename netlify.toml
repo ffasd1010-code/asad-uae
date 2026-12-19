@@ -1,42 +1,11 @@
-redirectsOrigin = "config"
-plugins = []
-headers = []
-
-[functions]
-
-  [functions."*"]
-
 [build]
-publish = "/home/ubuntu/workspace/asaad-projects/asaad.MM-main/artifacts/alsaada-m/dist/public"
-publishOrigin = "config"
-commandOrigin = "config"
-command = "pnpm install --frozen-lockfile && PORT=5173 BASE_PATH=/ pnpm --filter @workspace/alsaada-m run build"
+  publish = "."
+  command = "node scripts/generate-env.js"
 
   [build.environment]
-  NODE_VERSION = "20"
-  BASE_PATH = "/"
-  PORT = "5173"
-
-  [build.processing]
-
-    [build.processing.css]
-
-    [build.processing.html]
-
-    [build.processing.images]
-
-    [build.processing.js]
-
-  [build.services]
+    NODE_VERSION = "20"
 
 [[redirects]]
-from = "/*"
-to = "/index.html"
-status = 200
-force = false
-
-  [redirects.query]
-
-  [redirects.conditions]
-
-  [redirects.headers]
+  from = "/*"
+  to = "/index.html"
+  status = 200
